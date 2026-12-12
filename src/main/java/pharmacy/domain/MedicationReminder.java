@@ -1,3 +1,5 @@
+package pharmacy.domain;
+
 public class MedicationReminder {
     private final OrderItem item;
 

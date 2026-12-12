@@ -1,3 +1,5 @@
+package pharmacy.domain;
+
 public class Provisor extends PharmacyParticipant {
     public Provisor(String name) {
         super(name);

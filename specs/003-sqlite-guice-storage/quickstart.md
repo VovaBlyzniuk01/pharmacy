@@ -19,7 +19,7 @@ mvn package
 ## Run
 
 ```powershell
-mvn exec:java -Dexec.mainClass=pharmacy.Main
+mvn exec:java "-Dexec.mainClass=pharmacy.Main"
 ```
 
 The console prints the existing pharmacy scenarios. After the scenarios finish, the

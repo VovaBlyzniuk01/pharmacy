@@ -6,6 +6,18 @@ actor Pharmacist as Фармацевт
 participant PharmacyOrder as Аптечне замовлення
 participant OrderItem as Позиція замовлення
 participant EPrescriptionVerificationService as Перевірка рецепта
+participant PharmacyModule as Модуль Guice
+participant Injector as Guice Injector
+participant IOrderStorageService as Сховище замовлень
+participant SqliteOrderStorageService as SQLite-сховище
+participant HtmlReportGenerator as Генератор HTML
+
+Main->>Injector: Отримати Main
+Injector->>PharmacyModule: Налаштувати зв'язки
+PharmacyModule-->>Injector: IOrderStorageService -> SqliteOrderStorageService
+Injector-->>Main: Повернути Main із залежностями
+Main->>IOrderStorageService: initialize
+IOrderStorageService->>SqliteOrderStorageService: Створити таблиці SQLite
 
 Customer->>Pharmacist: Подати запит на бронювання ліків
 Pharmacist->>PharmacyOrder: Створити замовлення
@@ -26,3 +38,16 @@ else Рецепт не потрібен
     PharmacyOrder->>Pharmacist: Дозволити підтвердження без перевірки рецепта
     Pharmacist-->>Customer: Повідомити про підтвердження
 end
+
+Main->>PharmacyOrder: Додати або змінити позиції
+PharmacyOrder->>IOrderStorageService: saveOrder
+IOrderStorageService->>SqliteOrderStorageService: Атомарно зберегти замовлення і позиції
+
+Main->>IOrderStorageService: readOrders
+IOrderStorageService->>SqliteOrderStorageService: Прочитати таблиці SQLite
+SqliteOrderStorageService-->>IOrderStorageService: Замовлення з позиціями
+IOrderStorageService-->>Main: Повернути дані
+Main->>HtmlReportGenerator: generate
+HtmlReportGenerator->>IOrderStorageService: readOrders
+IOrderStorageService-->>HtmlReportGenerator: Повернути дані
+HtmlReportGenerator-->>Main: Створити target/pharmacy-report.html

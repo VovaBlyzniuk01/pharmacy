@@ -1,3 +1,5 @@
+package pharmacy.domain;
+
 public class Pharmacist extends PharmacyParticipant {
     public Pharmacist(String name) {
         super(name);

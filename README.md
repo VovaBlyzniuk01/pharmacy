@@ -11,21 +11,26 @@
 - нагадування `MedicationReminder`;
 - стани замовлення та професійний огляд.
 
-Прототип не використовує зовнішні бібліотеки, базу даних або мережу. Дії замінено фіксованими українськомовними повідомленнями в консолі.
+Мапа імітації доповнена локальним сховищем SQLite та Google Guice.
 
 ## Вимоги
 
-Встановлено JDK 8 або новішу версію.
+Встановлено JDK 21 та Apache Maven 3.9.11.
 
 ## Компіляція з консолі Windows
 
 ```powershell
-New-Item -ItemType Directory -Force out
-javac -encoding UTF-8 -d out src\*.java
+mvn clean test
+mvn package
 ```
 
 ## Запуск
 
 ```powershell
-java -cp out PharmacyApp
+mvn exec:java "-Dexec.mainClass=pharmacy.Main"
 ```
+
+Після запуску створюються локальні артефакти:
+
+- `target/pharmacy.db` — база даних SQLite;
+- `target/pharmacy-report.html` — статична сторінка для відкриття в браузері без сервера.

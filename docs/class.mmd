@@ -14,6 +14,12 @@ class EPrescriptionVerificationService {
   <<service>>
 }
 class MedicationReminder
+class IOrderStorageService {
+  <<interface>>
+}
+class SqliteOrderStorageService
+class PharmacyModule
+class HtmlReportGenerator
 
 PharmacyParticipant <|-- Customer
 PharmacyParticipant <|-- Pharmacist
@@ -26,6 +32,11 @@ Customer "1" --> "0..*" MedicationReminder : отримує
 MedicationReminder ..> OrderItem : нагадує про ліки
 Pharmacist --> PharmacyOrder : опрацьовує
 Provisor --> OrderItem : виконує професійний огляд
+PharmacyOrder --> IOrderStorageService : зберігає через конструктор
+SqliteOrderStorageService ..|> IOrderStorageService : реалізує
+PharmacyModule --> IOrderStorageService : зв'язує
+PharmacyModule --> SqliteOrderStorageService : вибирає реалізацію
+HtmlReportGenerator --> IOrderStorageService : читає дані
 
 note for Customer "Ініціює бронювання та отримує нагадування."
 note for Pharmacist "Опрацьовує замовлення; перевірка рецепта потрібна лише для рецептурних ліків."

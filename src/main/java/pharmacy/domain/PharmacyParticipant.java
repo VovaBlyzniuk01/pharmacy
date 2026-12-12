@@ -1,3 +1,5 @@
+package pharmacy.domain;
+
 public abstract class PharmacyParticipant {
     private final String name;
 
