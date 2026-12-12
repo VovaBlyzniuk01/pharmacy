@@ -1,0 +1,35 @@
+@startuml
+left to right direction
+
+actor "Покупець" as Customer
+actor "Фармацевт" as Pharmacist
+actor "Провізор" as Provisor
+
+rectangle "Аптечна мережа" {
+  usecase "Знайти ліки" as UC_Find
+  usecase "Створити бронювання" as UC_Reserve
+  usecase "Сформувати замовлення" as UC_Order
+  usecase "Отримати нагадування\nпро ліки" as UC_Reminder
+  usecase "Опрацювати замовлення" as UC_Process
+  usecase "Перевірити електронний рецепт" as UC_Verify
+  usecase "Провести професійний\nогляд ліків" as UC_Review
+}
+
+Customer --> UC_Find
+Customer --> UC_Reserve
+Customer --> UC_Order
+Customer --> UC_Reminder
+Pharmacist --> UC_Process
+Provisor --> UC_Review
+
+UC_Verify ..> UC_Process : <<extend>>
+note right of UC_Verify
+  Лише для рецептурних ліків.
+  Невдала перевірка блокує підтвердження.
+end note
+note bottom of UC_Reserve
+  Покупець ініціює бронювання;
+  замовлення містить його позиції.
+end note
+
+@enduml

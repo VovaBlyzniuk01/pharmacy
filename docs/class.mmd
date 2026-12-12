@@ -1,0 +1,33 @@
+classDiagram
+direction TB
+
+class PharmacyParticipant
+class Customer
+class Pharmacist
+class Provisor
+class IMedicationReservation {
+  <<interface>>
+}
+class PharmacyOrder
+class OrderItem
+class EPrescriptionVerificationService {
+  <<service>>
+}
+class MedicationReminder
+
+PharmacyParticipant <|-- Customer
+PharmacyParticipant <|-- Pharmacist
+PharmacyParticipant <|-- Provisor
+Customer ..|> IMedicationReservation
+PharmacyOrder "1" *-- "1..*" OrderItem : містить
+PharmacyOrder ..> EPrescriptionVerificationService : перевіряє рецепт за потреби
+Customer "1" --> "0..*" PharmacyOrder : створює
+Customer "1" --> "0..*" MedicationReminder : отримує
+MedicationReminder ..> OrderItem : нагадує про ліки
+Pharmacist --> PharmacyOrder : опрацьовує
+Provisor --> OrderItem : виконує професійний огляд
+
+note for Customer "Ініціює бронювання та отримує нагадування."
+note for Pharmacist "Опрацьовує замовлення; перевірка рецепта потрібна лише для рецептурних ліків."
+note for Provisor "Виконує окремий професійний огляд ліків."
+note for PharmacyOrder "Невдала перевірка рецепта або відсутність позицій не дозволяють підтвердження."

@@ -1,0 +1,28 @@
+sequenceDiagram
+%% Опрацювання аптечного замовлення
+
+actor Customer as Покупець
+actor Pharmacist as Фармацевт
+participant PharmacyOrder as Аптечне замовлення
+participant OrderItem as Позиція замовлення
+participant EPrescriptionVerificationService as Перевірка рецепта
+
+Customer->>Pharmacist: Подати запит на бронювання ліків
+Pharmacist->>PharmacyOrder: Створити замовлення
+PharmacyOrder->>OrderItem: Додати позицію ліків
+OrderItem-->>PharmacyOrder: Позицію додано
+
+alt Потрібен електронний рецепт
+    Pharmacist->>EPrescriptionVerificationService: Перевірити рецепт
+    EPrescriptionVerificationService-->>PharmacyOrder: Повернути результат перевірки
+    alt Рецепт чинний
+        PharmacyOrder->>Pharmacist: Дозволити підтвердження замовлення
+        Pharmacist-->>Customer: Повідомити про підтвердження
+    else Рецепт нечинний
+        PharmacyOrder->>Pharmacist: Заборонити підтвердження замовлення
+        Pharmacist-->>Customer: Повідомити, що замовлення не підтверджено
+    end
+else Рецепт не потрібен
+    PharmacyOrder->>Pharmacist: Дозволити підтвердження без перевірки рецепта
+    Pharmacist-->>Customer: Повідомити про підтвердження
+end

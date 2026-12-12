@@ -1,0 +1,15 @@
+# Артефакти компіляції та збірки Java
+*.class
+*.jar
+/target/
+/out/
+
+# Тимчасові файли редакторів і системи
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.gradle/
+build/

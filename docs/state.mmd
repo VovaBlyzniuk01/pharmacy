@@ -1,0 +1,26 @@
+stateDiagram-v2
+%% Життєвий цикл аптечного замовлення
+
+[*] --> Draft
+
+state "Створене замовлення" as Draft
+state "Очікування перевірки рецепта" as AwaitingPrescriptionVerification
+state "Підтверджене" as Confirmed
+state "Виконане" as Fulfilled
+state "Скасоване" as Cancelled
+
+Draft --> AwaitingPrescriptionVerification : Позиції наявні; рецепт потрібен
+Draft --> Confirmed : Позиції наявні; рецепт не потрібен
+AwaitingPrescriptionVerification --> Confirmed : Рецепт чинний; позиції наявні
+AwaitingPrescriptionVerification --> AwaitingPrescriptionVerification : Перевірку не пройдено
+Confirmed --> Fulfilled : Замовлення видано
+Draft --> Cancelled : Скасувати
+AwaitingPrescriptionVerification --> Cancelled : Скасувати
+Confirmed --> Cancelled : Скасувати до виконання
+Fulfilled --> [*]
+Cancelled --> [*]
+
+note right of Draft
+  Замовлення без позицій залишається створеним
+  і не може бути підтвердженим.
+end note
