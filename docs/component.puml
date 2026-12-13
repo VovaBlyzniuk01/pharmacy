@@ -1,0 +1,47 @@
+@startuml
+skinparam componentStyle rectangle
+
+package "client" {
+  [index.html]
+  [script.js]
+  [style.css]
+}
+
+package "controller" {
+  [OrderController]
+}
+
+package "view" {
+  [OrderView]
+}
+
+package "infrastructure" {
+  [JavalinWebServer]
+  [IWebServer]
+}
+
+package "storage" {
+  [IOrderStorageService]
+  [SqliteOrderStorageService]
+  database "SQLite\ntarget/pharmacy.db" as Database
+}
+
+package "model" {
+  [PharmacyOrder]
+  [OrderItem]
+  [Customer]
+}
+
+[index.html] --> [JavalinWebServer] : HTTP
+[script.js] --> [JavalinWebServer] : CRUD API
+[JavalinWebServer] ..|> [IWebServer]
+[JavalinWebServer] --> [OrderController]
+[JavalinWebServer] --> [OrderView]
+[OrderController] --> [IOrderStorageService]
+[OrderController] --> [PharmacyOrder]
+[OrderView] --> [OrderController]
+[SqliteOrderStorageService] ..|> [IOrderStorageService]
+[SqliteOrderStorageService] --> Database
+[PharmacyOrder] *-- [OrderItem]
+[PharmacyOrder] --> [Customer]
+@enduml

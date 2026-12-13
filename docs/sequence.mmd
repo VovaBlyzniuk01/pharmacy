@@ -1,16 +1,32 @@
 sequenceDiagram
 %% Опрацювання аптечного замовлення
-
 actor Customer as Покупець
-actor Pharmacist as Фармацевт
-participant PharmacyOrder as Аптечне замовлення
-participant OrderItem as Позиція замовлення
-participant EPrescriptionVerificationService as Перевірка рецепта
-participant PharmacyModule as Модуль Guice
-participant Injector as Guice Injector
-participant IOrderStorageService as Сховище замовлень
-participant SqliteOrderStorageService as SQLite-сховище
-participant HtmlReportGenerator as Генератор HTML
+
+box Клієнт
+  actor Customer as Браузерний клієнт
+end
+
+box MVC
+  participant JavalinWebServer as Javalin
+  participant OrderController as Контролер
+  participant OrderView as Вигляд
+  participant PharmacyOrder as Модель
+end
+
+box Сховище
+  participant IOrderStorageService as Інтерфейс сховища
+  participant SqliteOrderStorageService as SQLite-сховище
+end
+
+Customer->>JavalinWebServer: GET /api/orders
+JavalinWebServer->>OrderController: listOrders()
+OrderController->>IOrderStorageService: readOrders()
+IOrderStorageService->>SqliteOrderStorageService: readOrders()
+SqliteOrderStorageService-->>IOrderStorageService: Замовлення з позиціями
+IOrderStorageService-->>OrderController: Результат
+OrderController-->>OrderView: OrderController.Result
+OrderView-->>JavalinWebServer: JSON/HTTP-код
+JavalinWebServer-->>Customer: 200 OK або 500
 
 Main->>Injector: Отримати Main
 Injector->>PharmacyModule: Налаштувати зв'язки

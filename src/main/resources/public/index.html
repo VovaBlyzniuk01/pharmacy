@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Керування замовленнями Pharmacy</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="page-header">
+            <h1>Замовлення Pharmacy</h1>
+            <p>Перегляд і повна зміна замовлень та їхніх позицій</p>
+        </header>
+
+        <section class="panel" aria-labelledby="create-heading">
+            <h2 id="create-heading">Створити або оновити замовлення</h2>
+            <form id="order-form">
+                <input type="hidden" id="form-mode" value="create">
+                <div class="form-grid">
+                    <label>ID замовлення
+                        <input id="order-id" name="id" required maxlength="100">
+                    </label>
+                    <label>Ім'я покупця
+                        <input id="customer-name" name="customerName" required maxlength="100">
+                    </label>
+                    <label>Стан
+                        <select id="order-state" name="state">
+                            <option>Draft</option>
+                            <option>AwaitingPrescriptionVerification</option>
+                            <option>Confirmed</option>
+                            <option>Fulfilled</option>
+                            <option>Cancelled</option>
+                        </select>
+                    </label>
+                </div>
+                <fieldset>
+                    <legend>Позиції</legend>
+                    <div id="items"></div>
+                    <button type="button" class="secondary" id="add-item">Додати позицію</button>
+                </fieldset>
+                <div class="form-actions">
+                    <button type="submit" class="primary">Зберегти замовлення</button>
+                    <button type="button" class="secondary" id="reset-form">Очистити</button>
+                </div>
+                <p id="form-message" role="alert"></p>
+            </form>
+        </section>
+
+        <section class="panel" aria-labelledby="orders-heading">
+            <div class="section-heading">
+                <h2 id="orders-heading">Список замовлень</h2>
+                <button type="button" class="secondary" id="refresh-orders">Оновити</button>
+            </div>
+            <div id="orders"></div>
+        </section>
+    </main>
+    <script src="/script.js"></script>
+</body>
+</html>

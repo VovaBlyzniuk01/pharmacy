@@ -21,9 +21,55 @@ public class PharmacyOrder {
     private State state = State.Draft;
 
     public PharmacyOrder(String id, Customer customer, IOrderStorageService storage) {
+        validateId(id);
+        validateCustomer(customer);
         this.id = id;
         this.customer = customer;
         this.storage = storage;
+    }
+
+    public static void validateId(String id) {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("R1: ID замовлення є обов'язковим");
+        }
+    }
+
+    public static void validateCustomer(Customer customer) {
+        if (customer == null) {
+            throw new IllegalArgumentException("R3: Ім'я покупця є обов'язковим");
+        }
+        validateCustomerName(customer.getName());
+    }
+
+    public static void validateCustomerName(String customerName) {
+        if (customerName == null || customerName.isBlank()
+                || customerName.length() > 100) {
+            throw new IllegalArgumentException(
+                    "R3: Ім'я покупця має містити від 1 до 100 символів");
+        }
+    }
+
+    public static void validateState(State state) {
+        if (state == null) {
+            throw new IllegalArgumentException("R4: Стан замовлення є обов'язковим");
+        }
+    }
+
+    public void validateForCreateOrReplace() {
+        validateId(id);
+        validateCustomer(customer);
+        validateState(state);
+        if (items.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "R6: Замовлення має містити щонайменше одну позицію");
+        }
+        for (OrderItem item : items) {
+            if (!getId().equals(item.getOrderId())) {
+                throw new IllegalArgumentException(
+                        "R2: Позиція посилається на інше замовлення");
+            }
+            OrderItem.validateMedicationName(item.getMedicationName());
+        }
     }
 
     public String getId() {

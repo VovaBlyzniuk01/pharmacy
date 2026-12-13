@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import pharmacy.domain.Customer;
 import pharmacy.domain.OrderItem;
 import pharmacy.domain.PharmacyOrder;
@@ -174,5 +175,42 @@ public class SqliteOrderStorageService implements IOrderStorageService {
         }
 
         return new ArrayList<>(orders.values());
+    }
+
+    @Override
+    public Optional<PharmacyOrder> findOrder(String id) {
+        if (id == null || id.isBlank()) {
+            return Optional.empty();
+        }
+        return readOrders().stream()
+                .filter(order -> id.equals(order.getId()))
+                .findFirst();
+    }
+
+    @Override
+    public void deleteOrder(String id) {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("R1: ID замовлення є обов'язковим");
+        }
+        try (Connection connection = connection()) {
+            connection.setAutoCommit(false);
+            try (PreparedStatement deleteItems = connection.prepareStatement(
+                    "DELETE FROM order_items WHERE order_id = ?")) {
+                deleteItems.setString(1, id);
+                deleteItems.executeUpdate();
+            }
+            try (PreparedStatement deleteOrder = connection.prepareStatement(
+                    "DELETE FROM pharmacy_orders WHERE id = ?")) {
+                deleteOrder.setString(1, id);
+                int deleted = deleteOrder.executeUpdate();
+                if (deleted == 0) {
+                    connection.rollback();
+                    throw new IllegalArgumentException("R2: Замовлення не знайдено");
+                }
+            }
+            connection.commit();
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Не вдалося видалити замовлення", exception);
+        }
     }
 }
