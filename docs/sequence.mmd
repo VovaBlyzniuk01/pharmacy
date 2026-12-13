@@ -28,6 +28,63 @@ OrderController-->>OrderView: OrderController.Result
 OrderView-->>JavalinWebServer: JSON/HTTP-код
 JavalinWebServer-->>Customer: 200 OK або 500
 
+Customer->>JavalinWebServer: GET /api/orders/{id}
+JavalinWebServer->>OrderController: getOrder(id)
+OrderController->>IOrderStorageService: findOrder(id)
+IOrderStorageService->>SqliteOrderStorageService: readOrders()
+SqliteOrderStorageService-->>IOrderStorageService: Знайдене замовлення або відсутність
+IOrderStorageService-->>OrderController: Optional<PharmacyOrder>
+OrderController-->>OrderView: OrderController.Result
+alt Замовлення знайдено
+  OrderView-->>JavalinWebServer: JSON замовлення з позиціями
+  JavalinWebServer-->>Customer: 200 OK
+else Замовлення відсутнє
+  OrderView-->>JavalinWebServer: Повідомлення про помилку
+  JavalinWebServer-->>Customer: 404 Not Found
+end
+
+Customer->>JavalinWebServer: POST /api/orders
+JavalinWebServer->>OrderController: createOrder(payload)
+OrderController->>PharmacyOrder: Перевірити R1-R6
+PharmacyOrder-->>OrderController: Дані валідні
+OrderController->>IOrderStorageService: replaceOrder(order)
+IOrderStorageService->>SqliteOrderStorageService: Атомарно зберегти замовлення й позиції
+SqliteOrderStorageService-->>IOrderStorageService: Збережено
+IOrderStorageService-->>OrderController: Результат
+OrderController-->>OrderView: OrderController.Result
+OrderView-->>JavalinWebServer: JSON нового замовлення
+JavalinWebServer-->>Customer: 201 Created або 400/409/500
+
+Customer->>JavalinWebServer: PUT /api/orders/{id}
+JavalinWebServer->>OrderController: replaceOrder(id, payload)
+OrderController->>IOrderStorageService: findOrder(id)
+IOrderStorageService->>SqliteOrderStorageService: readOrders()
+SqliteOrderStorageService-->>IOrderStorageService: Наявне замовлення
+IOrderStorageService-->>OrderController: Наявне замовлення
+OrderController->>PharmacyOrder: Повністю перевірити й замінити дані
+PharmacyOrder-->>OrderController: Дані валідні
+OrderController->>IOrderStorageService: replaceOrder(order)
+IOrderStorageService->>SqliteOrderStorageService: У транзакції видалити й записати позиції
+SqliteOrderStorageService-->>IOrderStorageService: Заміну завершено
+IOrderStorageService-->>OrderController: Результат
+OrderController-->>OrderView: OrderController.Result
+OrderView-->>JavalinWebServer: JSON оновленого замовлення
+JavalinWebServer-->>Customer: 200 OK або 400/404/500
+
+Customer->>JavalinWebServer: DELETE /api/orders/{id}
+JavalinWebServer->>OrderController: deleteOrder(id)
+OrderController->>IOrderStorageService: findOrder(id)
+IOrderStorageService->>SqliteOrderStorageService: readOrders()
+SqliteOrderStorageService-->>IOrderStorageService: Наявне замовлення
+IOrderStorageService-->>OrderController: Наявне замовлення
+OrderController->>IOrderStorageService: deleteOrder(id)
+IOrderStorageService->>SqliteOrderStorageService: У транзакції видалити замовлення й позиції
+SqliteOrderStorageService-->>IOrderStorageService: Видалено
+IOrderStorageService-->>OrderController: Результат
+OrderController-->>OrderView: OrderController.Result
+OrderView-->>JavalinWebServer: Без тіла відповіді
+JavalinWebServer-->>Customer: 204 No Content або 404/500
+
 Main->>Injector: Отримати Main
 Injector->>PharmacyModule: Налаштувати зв'язки
 PharmacyModule-->>Injector: IOrderStorageService -> SqliteOrderStorageService

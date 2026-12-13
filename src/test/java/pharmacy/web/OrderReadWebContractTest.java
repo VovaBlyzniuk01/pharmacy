@@ -57,4 +57,29 @@ class OrderReadWebContractTest {
                 HttpResponse.BodyHandlers.ofString());
         assertEquals(404, missing.statusCode());
     }
+
+    @Test
+    void getOrderReturnsOrderWithItems()
+            throws IOException, InterruptedException {
+        String body = """
+                {"id":"read-order","customerName":"Олена","state":"Confirmed","items":[
+                {"id":"read-item","medicationName":"Аспірин","prescriptionRequired":false}]}
+                """;
+        HttpResponse<String> created = client.send(HttpRequest.newBuilder(
+                        URI.create("http://localhost:8080/api/orders"))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(body))
+                .build(), HttpResponse.BodyHandlers.ofString());
+        assertEquals(201, created.statusCode());
+
+        HttpResponse<String> found = client.send(
+                HttpRequest.newBuilder(URI.create(
+                        "http://localhost:8080/api/orders/read-order")).GET().build(),
+                HttpResponse.BodyHandlers.ofString());
+
+        assertEquals(200, found.statusCode());
+        assertTrue(found.body().contains("\"id\":\"read-order\""));
+        assertTrue(found.body().contains("\"medicationName\":\"Аспірин\""));
+        assertTrue(found.body().contains("\"prescriptionRequired\":false"));
+    }
 }

@@ -196,5 +196,5 @@ T023 style.css
 
 ## Phase 6: Convergence
 
-- [ ] T049 Доповнити docs/sequence.mmd повним CRUD-потоком POST, PUT і DELETE у межах MVC-блоків відповідно до FR-012 і SC-005 (partial).
-- [ ] T050 Додати в src/test/java/pharmacy/web/OrderReadWebContractTest.java success-кейс GET /api/orders/{id} із замовленням і позиціями для T015 та US1/AC1-AC2 (partial).
+- [X] T049 Доповнити docs/sequence.mmd повним CRUD-потоком POST, PUT і DELETE у межах MVC-блоків відповідно до FR-012 і SC-005 (partial).
+- [X] T050 Додати в src/test/java/pharmacy/web/OrderReadWebContractTest.java success-кейс GET /api/orders/{id} із замовленням і позиціями для T015 та US1/AC1-AC2 (partial).
