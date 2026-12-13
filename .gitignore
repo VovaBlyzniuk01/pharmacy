@@ -1,15 +1,7 @@
-# Артефакти компіляції та збірки Java
-*.class
-*.jar
-/target/
-/out/
-
-# Тимчасові файли редакторів і системи
-*.tmp
-*.swp
+target/
+data/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
 .DS_Store
-Thumbs.db
-.vscode/
-.idea/
-.gradle/
-build/

@@ -1,0 +1,116 @@
+:root {
+    color-scheme: light;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #1f2933;
+    background: #eef1f4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+}
+
+.page-shell {
+    width: min(1100px, calc(100% - 32px));
+    margin: 32px auto;
+}
+
+.page-header {
+    border-bottom: 2px solid #2f4858;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.page-header h1,
+.page-header p,
+.panel h2,
+.section-heading h2 { margin: 0; }
+
+.panel {
+    background: #ffffff;
+    border: 1px solid #cbd3da;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+label, legend {
+    font-weight: 600;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    margin-top: 6px;
+    padding: 8px;
+    border: 1px solid #9aa8b4;
+    background: #ffffff;
+}
+
+fieldset {
+    border: 1px solid #cbd3da;
+    margin: 16px 0;
+    padding: 12px;
+}
+
+.item-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr auto auto;
+    align-items: end;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.form-actions,
+.section-heading,
+.order-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-heading { justify-content: space-between; }
+
+button {
+    min-height: 40px;
+    border: 1px solid #52616b;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.primary { background: #2f4858; color: #ffffff; }
+.secondary { background: #ffffff; color: #1f2933; }
+.danger { background: #ffffff; color: #8b1e1e; border-color: #8b1e1e; }
+
+.order-card {
+    border-top: 1px solid #d7dee3;
+    padding: 16px 0;
+}
+
+.order-card:first-child { border-top: 0; }
+
+.items-list {
+    margin: 8px 0 14px;
+    padding-left: 20px;
+}
+
+.empty-state {
+    color: #52616b;
+    padding: 18px 0;
+}
+
+#form-message { min-height: 20px; color: #8b1e1e; }
+
+@media (max-width: 720px) {
+    .page-shell { width: min(100% - 20px, 1100px); margin: 16px auto; }
+    .form-grid { grid-template-columns: 1fr; }
+    .item-row { grid-template-columns: 1fr; }
+}

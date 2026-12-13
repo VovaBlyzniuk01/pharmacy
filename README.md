@@ -1,36 +1,26 @@
-# Імітаційний прототип «Аптечна мережа»
+# pharmacy — Аптечна мережа (Python 3 + Flask + SQLite)
 
-## Опис
+Вебзастосунок обліку замовлень аптечної мережі, перенесений з Java (гілка `mvc`) на Python 3 за архітектурним шаблоном «Модель-Вигляд-Контролер» (MVC) та принципом інверсії залежностей (DIP).
 
-Консольний Java-прототип моделює предметну область «Аптечна мережа»:
-
-- учасників: `Customer`, `Pharmacist`, `Provisor`;
-- бронювання ліків через `IMedicationReservation`;
-- замовлення `PharmacyOrder` і позиції `OrderItem`;
-- перевірку електронного рецепта через `EPrescriptionVerificationService`;
-- нагадування `MedicationReminder`;
-- стани замовлення та професійний огляд.
-
-Мапа імітації доповнена локальним сховищем SQLite та Google Guice.
-
-## Вимоги
-
-Встановлено JDK 21 та Apache Maven 3.9.11.
-
-## Компіляція з консолі Windows
-
+## Встановлення залежностей
 ```powershell
-mvn clean test
-mvn package
+pip install -r requirements.txt
 ```
 
-## Запуск
-
+## Запуск тестів
 ```powershell
-mvn exec:java "-Dexec.mainClass=pharmacy.Main"
+pytest -v
 ```
 
-Після запуску створюються локальні артефакти:
+## Запуск вебсервера
+```powershell
+python -m app.main
+```
+Вебсторінка доступна за адресою: `http://127.0.0.1:8080/`
 
-- `target/pharmacy.db` — база даних SQLite;
-- `target/pharmacy-report.html` — статична сторінка для відкриття в браузері без сервера.
+## Маршрути API
+- `GET /api/orders` — список усіх замовлень
+- `GET /api/orders/<id>` — отримання замовлення за ID
+- `POST /api/orders` — створення нового замовлення
+- `PUT /api/orders/<id>` — оновлення замовлення
+- `DELETE /api/orders/<id>` — видалення замовлення
